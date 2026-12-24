@@ -37,7 +37,7 @@ footer{max-width:1080px;margin:auto;padding:0 18px 30px;color:var(--muted);font-
 </section>
 <section id="temporada" class="tab hidden"><h2 class="section-title">Temporadas FIRST LEGO League Challenge</h2><div class="card"><span class="tag">Módulo independiente</span><h3 style="margin-top:12px">Temporada activa: BIOGLOW 2026–27</h3><p class="muted">Aquí se incorporarán el reglamento, los Challenge Updates, el tapete, las misiones, los criterios de puntuación y los materiales oficiales de la temporada seleccionada.</p><p><b>Regla de RC10:</b> no publicar puntuaciones ni instrucciones de misión hasta contrastarlas con los documentos oficiales de FIRST.</p><label for="season">Nombre de temporada (administración local)</label><input id="season" type="text" placeholder="Ej. nombre oficial de temporada"><button class="btn primary" id="saveSeason">Guardar nombre</button><p class="muted" id="seasonMsg" aria-live="polite"></p></div><div class="grid" style="margin-top:14px"><div class="card"><h3>Robot Game</h3><p class="muted">Misiones, estrategia, rutas y puntuación oficial.</p></div><div class="card"><h3>Diseño del Robot</h3><p class="muted">Diseño, construcción, programación y pruebas.</p></div><div class="card"><h3>Proyecto de Innovación</h3><p class="muted">Identificar un problema, desarrollar y compartir una solución.</p></div><div class="card"><h3>Valores Fundamentales</h3><p class="muted">Trabajo en equipo, inclusión, descubrimiento e impacto.</p></div></div></section>
 <section id="entrenamiento" class="tab hidden"><h2 class="section-title">Entrenamiento</h2><div class="card timerbox"><p class="muted">Cronómetro de práctica · Robot Game</p><div class="timer" id="clock">2:30</div><div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap"><button class="btn primary" id="start">Iniciar</button><button class="btn" id="reset">Reiniciar</button></div><p class="muted" id="timerMsg" aria-live="polite">Listo para practicar.</p></div><div class="card" style="margin-top:14px"><h3>Bitácora de entrenamiento</h3><p class="muted">Registra qué probaron y qué aprendieron. Se guarda en este dispositivo.</p><input id="note" type="text" placeholder="Ej. Ajustamos la salida de la misión..."><button class="btn primary" id="addNote">Guardar registro</button><div id="notes" style="margin-top:12px"></div></div><section class="card extra"><h2>Planeador de rutas</h2>
-<p><small>1. Sube una foto del tapete tomada desde arriba. 2. Toca dos puntos cuya distancia real conozcas. 3. Toca el recorrido, empezando donde sale el robot.</small></p>
+<p><small>Toca el recorrido sobre el tapete, empezando donde sale el robot. Las distancias son aproximadas. Si prefieres usar tu propia foto, súbela, toca dos puntos y escribe su distancia real.</small></p>
 <input type="file" id="foto" accept="image/*" style="max-width:100%">
 <p><label>Distancia real entre los dos primeros puntos (cm) <input type="number" id="cm" min="1" inputmode="decimal" style="width:90px;font:inherit"></label></p>
 <canvas id="cv" width="600" height="0" style="width:100%;touch-action:manipulation"></canvas>
@@ -129,11 +129,14 @@ function mapa(){
   if(i>1){let t=ang(ruta[i-1],ruta[i])-ang(ruta[i-2],ruta[i-1]);t=((t+540)%360)-180;if(Math.round(t))paso('Gira '+Math.abs(Math.round(t))+'° a la '+(t>0?'derecha':'izquierda'))}
   paso('Avanza '+(dist(ruta[i-1],ruta[i])*k).toFixed(1)+' cm')}
 }
-$('foto').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const n=new Image();n.onload=()=>{img=n;cv.width=1200;cv.height=1200*n.height/n.width;cal=[];ruta=[];mapa()};n.src=r.result};r.readAsDataURL(f)};
+let propia=false;
+function base(){const n=new Image();n.onload=()=>{if(propia)return;img=n;cv.width=1200;cv.height=1200*n.height/n.width;cal=[{x:0,y:0},{x:1200,y:0}];ruta=[];$('cm').value=200;mapa()};n.src='tapete.png'}
+base();
+$('foto').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const n=new Image();n.onload=()=>{propia=true;img=n;cv.width=1200;cv.height=1200*n.height/n.width;cal=[];$('cm').value='';ruta=[];mapa()};n.src=r.result};r.readAsDataURL(f)};
 cv.onclick=e=>{if(!img)return;const b=cv.getBoundingClientRect(),q={x:(e.clientX-b.left)*cv.width/b.width,y:(e.clientY-b.top)*cv.height/b.height};(cal.length<2?cal:ruta).push(q);mapa()};
 $('cm').oninput=mapa;
-$('undo').onclick=()=>{(ruta.length?ruta:cal).pop();mapa()};
-$('rreset').onclick=()=>{cal=[];ruta=[];$('pasos').textContent='';mapa()};
+$('undo').onclick=()=>{(ruta.length||!propia?ruta:cal).pop();mapa()};
+$('rreset').onclick=()=>{if(propia)cal=[];ruta=[];$('pasos').textContent='';mapa()};
 let rutas=[];try{rutas=JSON.parse(localStorage.getItem('rc10r'))||[]}catch(e){}
 const kr=()=>{try{localStorage.setItem('rc10r',JSON.stringify(rutas))}catch(e){}};
 function lista(){const d=$('rutas');d.textContent='';rutas.forEach((r,i)=>{const det=document.createElement('details'),s=document.createElement('summary'),ol=document.createElement('ol');s.textContent=r.n;r.p.forEach(t=>{const li=document.createElement('li');li.textContent=t;ol.append(li)});det.append(s,ol,btn('Borrar ruta',null,()=>{rutas.splice(i,1);kr();lista()}));d.append(det)})}
