@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10291f"><title>RC10 | Robotics Competition Academy</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#f1f5f1;--panel:#fff;--ink:#14251c;--muted:#66776d;--green:#14764f;--lime:#c9f36a;--line:#dce6dd;--dark:#10291f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--dark);color:#f4f8f1;padding:22px max(18px,calc((100vw - 1080px)/2));}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:14px;background:var(--lime);color:var(--dark);display:grid;place-items:center;font-weight:900;font-size:20px}
+.brand h1{font-size:23px;margin:0}.brand p{margin:1px 0 0;color:#c6d7ca;font-size:12px;letter-spacing:.08em}
+.hero{max-width:1080px;margin:26px auto 8px;padding:0 18px}.hero h2{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0 0 10px}.hero p{max-width:650px;color:var(--muted);margin:0}
+main{max-width:1080px;margin:22px auto;padding:0 18px 50px}.nav{display:flex;gap:8px;overflow:auto;padding:4px 0 14px}
+.nav button,.btn{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:10px 14px;color:var(--ink);font:inherit;cursor:pointer;white-space:nowrap}
+.nav button.active,.btn.primary{background:var(--green);color:white;border-color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}.card h3{margin:0 0 6px;font-size:18px}.muted{color:var(--muted)}.tag{display:inline-block;border-radius:99px;background:#eaf5e8;color:#226342;padding:4px 9px;font-size:12px;font-weight:700}
+.card .icon{font-size:24px;margin-bottom:8px}.section-title{margin:8px 0 14px;font-size:22px}.stat{font-size:28px;font-weight:800}.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.progress{height:9px;border-radius:99px;background:#e8eee8;overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;background:var(--green);width:0}
+.hidden{display:none!important}button:focus-visible{outline:3px solid #91c84c;outline-offset:2px}
+.lesson{padding:13px 0;border-top:1px solid var(--line)}.lesson:first-of-type{border-top:0}.lesson label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.timer{font-size:54px;font-weight:850;letter-spacing:-2px;font-variant-numeric:tabular-nums}.timerbox{text-align:center;padding:20px}
+input[type=text]{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font:inherit;margin:7px 0 12px}
+footer{max-width:1080px;margin:auto;padding:0 18px 30px;color:var(--muted);font-size:12px}
+@media(min-width:760px){.hero{margin-top:38px}.hero h2{max-width:720px}}
+.extra{margin-top:14px}.extra button{border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);padding:8px 12px;font:inherit;cursor:pointer}.extra button[aria-pressed=true]{background:var(--green);color:#fff}.extra button:disabled{opacity:.35}.it{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin:8px 0}.it span{flex:1 1 180px}#list h2{font-size:17px;margin:18px 0 4px}
+</style></head><body>
+<header><div class="brand"><div class="logo">RC</div><div><h1>RC10</h1><p>ROBOTICS COMPETITION ACADEMY</p></div></div></header>
+<section class="hero"><span class="tag">FIRST LEGO League · Challenge</span><h2>Aprende. Construye. Programa. Compite.</h2><p>Una academia de robótica para preparar a cada generación, conservar lo aprendido y llegar mejor preparados a cada temporada.</p></section>
+<main><nav class="nav" aria-label="Navegación">
+<button class="active" data-tab="inicio">Inicio</button><button data-tab="academia">Academia</button><button data-tab="temporada">Temporada</button><button data-tab="entrenamiento">Entrenamiento</button><button data-tab="biblioteca">Biblioteca</button>
+</nav>
+<section id="inicio" class="tab"><h2 class="section-title">Panel de preparación</h2><div class="grid">
+<div class="card"><div class="icon">🎓</div><h3>Academia FLL</h3><p class="muted">Aprende fundamentos de robótica, programación y diseño.</p><button class="btn" data-go="academia">Ver módulos</button></div>
+<div class="card"><div class="icon">🏁</div><h3>Temporada activa</h3><p class="muted">El contenido oficial de cada temporada se administra por separado.</p><span class="tag">BIOGLOW 2026–27</span></div>
+<div class="card"><div class="icon">⏱️</div><h3>Práctica de Robot Game</h3><p class="muted">Entrena rondas con el cronómetro de 2:30.</p><button class="btn" data-go="entrenamiento">Abrir cronómetro</button></div>
+<div class="card"><div class="icon">📚</div><h3>Memoria de generaciones</h3><p class="muted">Guarda aprendizajes, programas, diseños y consejos para los siguientes equipos.</p><button class="btn" data-go="biblioteca">Abrir biblioteca</button></div>
+</div><div class="card" style="margin-top:14px"><div class="row"><div><h3>Tu avance de academia</h3><p class="muted">Lecciones completadas en este dispositivo</p></div><div class="stat" id="pct">0%</div></div><div class="progress"><span id="bar"></span></div><small class="muted" id="count">0 de 6 lecciones</small></div></section>
+<section id="academia" class="tab hidden"><h2 class="section-title">Academia permanente</h2><p class="muted">Contenidos que sirven entre temporadas. Marca cada lección cuando la hayas completado.</p><div class="card" id="lessons"></div><section class="card extra"><h2>Mini curso en bloques</h2><p><small>SPIKE App 3. Los nombres de los bloques pueden variar un poco según el idioma.</small></p><details><summary>1. Configura el robot</summary><ul><li>Al inicio pon: fijar motores de movimiento (tus dos puertos de llantas).</li><li>Fija cuánto avanza 1 rotación: 17.6 cm con llanta chica (56 mm), 27.6 cm con la grande (88 mm).</li><li>Pon velocidad de movimiento en 30% para empezar.</li></ul></details><details><summary>2. Avanza recto</summary><ul><li>Usa: mover hacia adelante 20 cm.</li><li>Mide con regla. Si no da 20 cm, revisa la llanta y el número de rotación.</li></ul></details><details><summary>3. Gira con giroscopio</summary><ul><li>Pon el ángulo de guiñada (yaw) en 0.</li><li>Empieza a moverte con dirección 100 (derecha).</li><li>Espera hasta que guiñada sea mayor que 85 y detén el movimiento.</li><li>Prueba y ajusta el 85 hasta que quede en 90°.</li></ul></details><details><summary>4. Mueve un accesorio</summary><ul><li>Usa: girar motor (puerto del accesorio) 90 grados.</li><li>Regrésalo antes de la siguiente misión.</li></ul></details><details><summary>5. Une misiones</summary><ul><li>Crea un Mi bloque por misión, por ejemplo M08.</li><li>En el programa principal llama los Mi bloques en orden.</li><li>Prueba cada uno 5 veces antes de unirlos.</li></ul></details></section>
+</section>
+<section id="temporada" class="tab hidden"><h2 class="section-title">Temporadas FIRST LEGO League Challenge</h2><div class="card"><span class="tag">Módulo independiente</span><h3 style="margin-top:12px">Temporada activa: BIOGLOW 2026–27</h3><p class="muted">Aquí se incorporarán el reglamento, los Challenge Updates, el tapete, las misiones, los criterios de puntuación y los materiales oficiales de la temporada seleccionada.</p><p><b>Regla de RC10:</b> no publicar puntuaciones ni instrucciones de misión hasta contrastarlas con los documentos oficiales de FIRST.</p><label for="season">Nombre de temporada (administración local)</label><input id="season" type="text" placeholder="Ej. nombre oficial de temporada"><button class="btn primary" id="saveSeason">Guardar nombre</button><p class="muted" id="seasonMsg" aria-live="polite"></p></div><div class="grid" style="margin-top:14px"><div class="card"><h3>Robot Game</h3><p class="muted">Misiones, estrategia, rutas y puntuación oficial.</p></div><div class="card"><h3>Diseño del Robot</h3><p class="muted">Diseño, construcción, programación y pruebas.</p></div><div class="card"><h3>Proyecto de Innovación</h3><p class="muted">Identificar un problema, desarrollar y compartir una solución.</p></div><div class="card"><h3>Valores Fundamentales</h3><p class="muted">Trabajo en equipo, inclusión, descubrimiento e impacto.</p></div></div></section>
+<section id="entrenamiento" class="tab hidden"><h2 class="section-title">Entrenamiento</h2><div class="card timerbox"><p class="muted">Cronómetro de práctica · Robot Game</p><div class="timer" id="clock">2:30</div><div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap"><button class="btn primary" id="start">Iniciar</button><button class="btn" id="reset">Reiniciar</button></div><p class="muted" id="timerMsg" aria-live="polite">Listo para practicar.</p></div><div class="card" style="margin-top:14px"><h3>Bitácora de entrenamiento</h3><p class="muted">Registra qué probaron y qué aprendieron. Se guarda en este dispositivo.</p><input id="note" type="text" placeholder="Ej. Ajustamos la salida de la misión..."><button class="btn primary" id="addNote">Guardar registro</button><div id="notes" style="margin-top:12px"></div></div><section class="card extra"><h2>Planeador de rutas</h2>
+<p><small>1. Sube una foto del tapete tomada desde arriba. 2. Toca dos puntos cuya distancia real conozcas. 3. Toca el recorrido, empezando donde sale el robot.</small></p>
+<input type="file" id="foto" accept="image/*" style="max-width:100%">
+<p><label>Distancia real entre los dos primeros puntos (cm) <input type="number" id="cm" min="1" inputmode="decimal" style="width:90px;font:inherit"></label></p>
+<canvas id="cv" width="600" height="0" style="width:100%;touch-action:manipulation"></canvas>
+<p><button id="undo">Deshacer punto</button> <button id="rreset">Borrar todo</button></p>
+<ol id="pasos"></ol>
+<p><input id="nom" placeholder="Nombre, ej. M08 equipo 1" style="font:inherit;max-width:100%"> <button id="gr">Guardar ruta</button></p>
+<div id="rutas"></div></section>
+<section class="card extra"><div class="row"><h3>Calculadora BIOGLOW</h3><div class="stat"><span id="pts">0</span> pts</div></div>
+<p><button id="save">Guardar intento</button> <button id="clear">Limpiar puntos</button></p><div id="list"></div>
+<p><small>No oficial. Revisa el reglamento y los Challenge Updates. En misiones con símbolo de “sin equipo”, el modelo no puede tocar tu equipo al final.</small></p></section>
+<section class="card extra"><h2>Intentos guardados</h2><div id="hist"></div></section>
+</section>
+<section id="biblioteca" class="tab hidden"><h2 class="section-title">Biblioteca de generaciones</h2><div class="card"><h3>Conocimiento que se hereda</h3><p class="muted">Registra soluciones, programas, diseños, errores y aprendizajes. En esta primera versión se guardan localmente en el navegador; todavía no se comparten entre dispositivos.</p><input id="title" type="text" placeholder="Título del aprendizaje"><input id="entry" type="text" placeholder="Describe qué funcionó o qué aprendieron"><button class="btn primary" id="addEntry">Guardar aprendizaje</button><div id="entries" style="margin-top:14px"></div></div></section>
+</main><footer>RC10 es una herramienta educativa independiente. FIRST LEGO League y sus marcas pertenecen a sus respectivos propietarios. Verifica siempre los documentos oficiales y actualizaciones de la temporada.</footer>
+<script>
+const $=id=>document.getElementById(id), tabs=[...document.querySelectorAll('.tab')];
+function go(name){tabs.forEach(t=>t.classList.toggle('hidden',t.id!==name));document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>go(b.dataset.tab));document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+const curriculum=[['Fundamentos de robótica','Partes de un robot, entradas, salidas y sistemas.'],['Mecánica y construcción','Estructuras, engranajes, transmisión y estabilidad.'],['Motores y movimiento','Potencia, velocidad, distancia y giros.'],['Sensores','Lecturas, calibración y toma de decisiones.'],['Programación','Secuencias, ciclos, condiciones y bloques propios.'],['Diseño y pruebas','Prototipado, repetibilidad y mejora basada en datos.']];
+let done=JSON.parse(localStorage.getItem('rc10_done')||'[]');
+function drawLessons(){ $('lessons').innerHTML='';curriculum.forEach((x,i)=>{let d=document.createElement('div');d.className='lesson';let l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=done.includes(i);c.onchange=()=>{done=c.checked?[...done,i]:done.filter(n=>n!==i);localStorage.setItem('rc10_done',JSON.stringify(done));updateProgress()};let span=document.createElement('span');span.innerHTML='<b>'+x[0]+'</b><br><small class="muted">'+x[1]+'</small>';l.append(c,span);d.append(l);$('lessons').append(d)});updateProgress()}
+function updateProgress(){let p=Math.round(done.length/curriculum.length*100);$('pct').textContent=p+'%';$('bar').style.width=p+'%';$('count').textContent=done.length+' de '+curriculum.length+' lecciones'}
+$('saveSeason').onclick=()=>{localStorage.setItem('rc10_season',$('season').value.trim());$('seasonMsg').textContent='Nombre guardado en este dispositivo.'};$('season').value=localStorage.getItem('rc10_season')||'';
+let remaining=150,interval=null;function showClock(){$('clock').textContent=Math.floor(remaining/60)+':'+String(remaining%60).padStart(2,'0')}
+$('start').onclick=()=>{if(interval){clearInterval(interval);interval=null;$('start').textContent='Continuar';$('timerMsg').textContent='Pausa.';return}if(remaining===0)return;let end=Date.now()+remaining*1000;$('start').textContent='Pausar';$('timerMsg').textContent='Entrenamiento en curso.';interval=setInterval(()=>{remaining=Math.max(0,Math.ceil((end-Date.now())/1000));showClock();if(!remaining){clearInterval(interval);interval=null;$('start').textContent='Terminado';$('timerMsg').textContent='Tiempo terminado. Registra cómo salió la práctica.'}},200)};
+$('reset').onclick=()=>{clearInterval(interval);interval=null;remaining=150;$('start').textContent='Iniciar';$('timerMsg').textContent='Listo para practicar.';showClock()};
+function renderList(key,target,fields){let arr=JSON.parse(localStorage.getItem(key)||'[]');$(target).innerHTML='';arr.slice().reverse().forEach(o=>{let d=document.createElement('div');d.className='lesson';let b=document.createElement('b');b.textContent=o[fields[0]];let p=document.createElement('p');p.className='muted';p.textContent=o[fields[1]];d.append(b,p);$(target).append(d)})}
+$('addNote').onclick=()=>{let v=$('note').value.trim();if(!v)return;let a=JSON.parse(localStorage.getItem('rc10_notes')||'[]');a.push({title:'Registro de práctica',body:v});localStorage.setItem('rc10_notes',JSON.stringify(a));$('note').value='';renderList('rc10_notes','notes',['title','body'])};
+$('addEntry').onclick=()=>{let t=$('title').value.trim(),v=$('entry').value.trim();if(!t||!v)return;let a=JSON.parse(localStorage.getItem('rc10_entries')||'[]');a.push({title:t,body:v});localStorage.setItem('rc10_entries',JSON.stringify(a));$('title').value='';$('entry').value='';renderList('rc10_entries','entries',['title','body'])};
+drawLessons();showClock();renderList('rc10_notes','notes',['title','body']);renderList('rc10_entries','entries',['title','body']);
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script><script>(()=>{
+// [título, [[texto, puntos, máximo (cuenta), requiere (índice)]]]
+const M=[
+['Inspección de equipo',[['Todo cabe en una zona de salida, máx. 305 mm de alto',20]]],
+['M01 Drone Survey',[['El dron ya no toca el tapete',20],['Bonus: mapa LiDAR volteado, marcador en el área',10,1,0]]],
+['M02 Exploding Seeds',[['Semillas que ya no tocan el tallo',10,9]]],
+['M03 Flip the Rock',[['Bandera de investigación abajo',20],['Bonus: roca de regreso a su lugar',10,1,0]]],
+['M04 Lucky Leaves',[['Una hoja fuera del nido',10],['Bonus: segunda hoja fuera y catídido en su lugar',20,1,0]]],
+['M05 Reaching Roots',[['Raíz parcialmente extendida',10],['Raíz completamente extendida',20]],'uno'],
+['M06 Leafcutter Frenzy',[['Fragmentos en el nido, con la hormiga tocándolo',10,9]]],
+['M07 Humongous Fungus',[['Micelio completamente extendido',20],['Bonus: conexiones con la raíz rival',10,2,0]]],
+['M08 Tangled',[['La enredadera toca el tapete',30]]],
+['M09 Research Platform',[['Plataforma levantada',10],['Cámara trampa desplegada',10],['La semilla ya no toca el árbol',10]]],
+['M10 Fragile Microhabitats',[['Hábitat de araña en su lugar',10],['Hábitat de caracol en su lugar',10]]],
+['M11 Window to the Past',[['Cubierta de raíces abajo, tocando el tapete',20]]],
+['M12 Forest Elder',[['Bastón levantado, tocando el árbol',20],['Amarre alrededor del poste',10]]],
+['M13 Keystone Species',[['Especie clave en la plataforma y árboles levantados',30]]],
+['M14 Seeds of Renewal',[['Semillas en la estación',5,9],['Bonus: de esas, las que tocan el tapete',5,9,0]]],
+['M15 Biocentric Architecture',[['Dosel de anidación levantado',10],['Tragaluz completamente dentro',10],['Composta abierta, tocando el tapete',10],['Bonus ambiental del muelle correcto',10]]]
+];
+const TK=[0,10,15,25,35,50,50],$=id=>document.getElementById(id);
+let v=M.map(m=>m[1].map(()=>0)),tok=6,hist=[];
+try{hist=JSON.parse(localStorage.getItem('rc10'))||[]}catch(e){}
+const total=()=>TK[tok]+M.reduce((s,m,i)=>s+m[1].reduce((a,x,j)=>a+x[1]*v[i][j],0),0);
+function btn(t,on,f,off){const b=document.createElement('button');b.textContent=t;if(on!==null)b.setAttribute('aria-pressed',on);b.disabled=!!off;b.onclick=f;return b}
+function row(box,text,...btns){const d=document.createElement('div');d.className='it';const s=document.createElement('span');s.textContent=text;const c=document.createElement('div');c.append(...btns);d.append(s,c);box.append(d)}
+function sec(t){const s=document.createElement('section'),h=document.createElement('h2');h.textContent=t;s.append(h);$('list').append(s);return s}
+function draw(){
+$('list').textContent='';
+M.forEach((m,i)=>{
+ // los bonus dependen de la condición base
+ m[1].forEach((x,j)=>{if(x[3]!==undefined){if(!v[i][x[3]])v[i][j]=0;if(i==14)v[i][j]=Math.min(v[i][j],v[i][0])}});
+ const s=sec(m[0]);
+ m[1].forEach((x,j)=>{const[t,p,max=1,req]=x,n=v[i][j],off=req!==undefined&&!v[i][req],label=t+' (+'+p+(max>1?' c/u':'')+')';
+  if(max>1)row(s,label,btn('−',null,()=>{v[i][j]--;draw()},!n),' '+n+' ',btn('+',null,()=>{v[i][j]++;draw()},off||n>=max));
+  else row(s,label,btn(n?'Logrado':'Marcar',!!n,()=>{if(m[2])v[i]=v[i].map(()=>0);v[i][j]=n?0:1;draw()},off));
+ });
+});
+const s=sec('Fichas de precisión');
+row(s,'Fichas que te quedan ('+TK[tok]+' puntos)',btn('−',null,()=>{tok--;draw()},!tok),' '+tok+' ',btn('+',null,()=>{tok++;draw()},tok==6));
+$('pts').textContent=total();
+$('hist').textContent=hist.length?'':'Aún no hay intentos. Termina una ronda y toca “Guardar intento”.';
+if(hist.length){const best=Math.max(...hist.map(h=>h.p));hist.forEach((h,k)=>row($('hist'),'Intento '+(k+1)+(h.p==best?' 🏆':''),h.p+' puntos'))}
+}
+const keep=()=>{try{localStorage.setItem('rc10',JSON.stringify(hist))}catch(e){}};
+$('save').onclick=()=>{hist.push({p:total()});hist=hist.slice(-20);keep();draw()};
+$('clear').onclick=()=>{v=M.map(m=>m[1].map(()=>0));tok=6;draw()};
+const cv=$('cv'),g=cv.getContext('2d');let img,cal=[],ruta=[];
+const dist=(a,b)=>Math.hypot(b.x-a.x,b.y-a.y),ang=(a,b)=>Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;
+function linea(p,color){g.strokeStyle=g.fillStyle=color;g.lineWidth=5;g.beginPath();p.forEach((q,i)=>i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y));g.stroke();p.forEach(q=>{g.beginPath();g.arc(q.x,q.y,7,0,7);g.fill()})}
+function mapa(){
+ if(!img)return;g.drawImage(img,0,0,cv.width,cv.height);linea(cal,'#ffcc00');linea(ruta,'#ff2d75');
+ const ol=$('pasos');ol.textContent='';const paso=t=>{const li=document.createElement('li');li.textContent=t;ol.append(li)};
+ const real=+$('cm').value;
+ if(cal.length<2||!(real>0)){if(ruta.length>1)paso('Escribe la distancia real para calcular.');return}
+ const k=real/dist(cal[0],cal[1]);
+ for(let i=1;i<ruta.length;i++){
+  if(i>1){let t=ang(ruta[i-1],ruta[i])-ang(ruta[i-2],ruta[i-1]);t=((t+540)%360)-180;if(Math.round(t))paso('Gira '+Math.abs(Math.round(t))+'° a la '+(t>0?'derecha':'izquierda'))}
+  paso('Avanza '+(dist(ruta[i-1],ruta[i])*k).toFixed(1)+' cm')}
+}
+$('foto').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const n=new Image();n.onload=()=>{img=n;cv.width=1200;cv.height=1200*n.height/n.width;cal=[];ruta=[];mapa()};n.src=r.result};r.readAsDataURL(f)};
+cv.onclick=e=>{if(!img)return;const b=cv.getBoundingClientRect(),q={x:(e.clientX-b.left)*cv.width/b.width,y:(e.clientY-b.top)*cv.height/b.height};(cal.length<2?cal:ruta).push(q);mapa()};
+$('cm').oninput=mapa;
+$('undo').onclick=()=>{(ruta.length?ruta:cal).pop();mapa()};
+$('rreset').onclick=()=>{cal=[];ruta=[];$('pasos').textContent='';mapa()};
+let rutas=[];try{rutas=JSON.parse(localStorage.getItem('rc10r'))||[]}catch(e){}
+const kr=()=>{try{localStorage.setItem('rc10r',JSON.stringify(rutas))}catch(e){}};
+function lista(){const d=$('rutas');d.textContent='';rutas.forEach((r,i)=>{const det=document.createElement('details'),s=document.createElement('summary'),ol=document.createElement('ol');s.textContent=r.n;r.p.forEach(t=>{const li=document.createElement('li');li.textContent=t;ol.append(li)});det.append(s,ol,btn('Borrar ruta',null,()=>{rutas.splice(i,1);kr();lista()}));d.append(det)})}
+$('gr').onclick=()=>{const p=[...$('pasos').children].map(li=>li.textContent);if(!p.some(t=>t.startsWith('Avanza'))){$('gr').textContent='Primero traza una ruta';return}$('gr').textContent='Guardar ruta';rutas.push({n:$('nom').value.trim()||'Ruta '+(rutas.length+1),p});$('nom').value='';kr();lista()};
+lista();draw();
+})();</script></body></html>
